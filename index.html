@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tina ❤️ Noman</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #f8cdda, #1d2b64);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Rose petals container */
+.petals {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 1;
+}
+
+.card {
+    position: relative;
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    max-width: 600px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: fadeIn 2s ease-in-out;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.8em;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6em;
+}
+
+.date {
+    font-style: italic;
+    margin-top: 15px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background-color: #ff4d6d;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e63950;
+}
+
+.hidden-message {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="petals" id="petals"></div>
+<div class="overlay"></div>
+
+<div class="card">
+    <h1>Tina ❤️ Noman</h1>
+
+    <p>
+        We met by chance on Tinder…  
+        but it turns out it was never chance — it was written.
+    </p>
+
+    <p>
+        From our first conversation to our beautiful Nikah,  
+        you became my peace, my home, and my greatest blessing.
+    </p>
+
+    <p class="date">
+        06.01.2025 — The day we promised forever.
+    </p>
+
+    <p>
+        Noman, every moment with you feels like a dua answered.  
+        I would choose you in every lifetime.
+    </p>
+
+    <h2>Will you continue this forever with me?</h2>
+
+    <button onclick="sayYes()">Yes, always ❤️</button>
+
+    <div class="hidden-message" id="loveMessage">
+        Alhamdulillah for us. Forever starts again today. 💍✨
+    </div>
+</div>
+
+<!-- Romantic Background Music -->
+<iframe width="0" height="0" 
+src="https://www.youtube.com/embed/gvyUuxdRdR4?autoplay=1&loop=1&playlist=gvyUuxdRdR4"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<script>
+// Show love message
+function sayYes() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+// Create falling petals
+const petalsContainer = document.getElementById("petals");
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    petal.style.fontSize = (15 + Math.random() * 20) + "px";
+    petalsContainer.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 10000);
+}
+
+setInterval(createPetal, 300);
+</script>
+
+</body>
+</html>
